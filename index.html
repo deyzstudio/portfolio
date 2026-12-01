@@ -192,9 +192,6 @@ nav.hid{transform:translateY(-110%)}
 .pbtn:hover .th{transform:rotate(-12deg) scale(1.06)}
 .pbtn .th svg{width:30px;height:30px}
 .pbtn svg.ar{width:16px;height:16px}
-.soon{display:flex;justify-content:space-between;align-items:center;padding:22px 0;border-top:1px solid var(--line);color:var(--mute)}
-.soon:last-child{border-bottom:1px solid var(--line)}
-.soon b{font-family:var(--serif);font-weight:500;font-size:clamp(28px,4vw,44px);color:var(--ink);opacity:.45}
 @media(max-width:820px){.case{grid-template-columns:1fr}}
 /* services */
 .sv{display:grid;grid-template-columns:1fr 1fr;column-gap:56px}
@@ -381,15 +378,14 @@ footer .w{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 const $=s=>document.querySelector(s);
 /* ---------- data: add new projects here ---------- */
 const cup='<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 26h34v12a14 14 0 0 1-14 14h-6A14 14 0 0 1 12 38z"/><path d="M46 29h4a6 6 0 0 1 0 12h-5"/><path d="M22 8c-3 3 3 5 0 9M32 8c-3 3 3 5 0 9M42 8c-3 3 3 5 0 9" stroke="#1f4bff"/></svg>';
+const cap='<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M32 14L58 26L32 38L6 26Z"/><path d="M17 33v9c0 4.5 6.7 8 15 8s15-3.5 15-8v-9"/><path d="M56 27.200V42" stroke="#1f4bff"/><path d="M56 42v4" stroke="#1f4bff" stroke-width="4"/></svg>';
 const PROJECTS=[
  {title:'Кофейня',text:'Демонстрационный сайт для кофейни: атмосфера заведения, меню и понятный путь для гостя.',name:'Сайт кафе Мока',url:'https://deyzstudio.github.io/moka-site/',icon:cup,shot:''},
- {title:'Приложение для учёбы',soon:true},
- {title:'Автосервис',soon:true}
+ {title:'Приложение для учёбы',text:'Веб-приложение для учёбы: предметы и уроки, подготовка к ОГЭ, прогресс и ежедневная серия занятий.',name:'Lynx Study',url:'lynx-study/',icon:cap,shot:'',go:'Открыть приложение'}
 ];
 const arr='<svg class="ar" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 12L12 4M5 4h7v7"/></svg>';
-$('#pl').innerHTML=PROJECTS.filter(p=>!p.soon).map(p=>`<article class="case rv"><a class="mac" href="${p.url}" target="_blank" rel="noopener" aria-label="Открыть: ${p.name}"><div class="lid"><div class="bar2"><i></i><i></i><i></i></div><div class="scr">${p.shot?`<img src="${p.shot}" alt="${p.name}" loading="lazy">`:p.icon}<span class="tx">${p.name}</span><span class="go">Открыть сайт${arr}</span></div></div></a>
-<div><span class="tag">Демонстрационный проект</span><h3>${p.title}</h3><p>${p.text}</p></div></article>`).join('')
-+PROJECTS.filter(p=>p.soon).map(p=>`<div class="soon rv"><b>${p.title}</b><span>Скоро</span></div>`).join('');
+$('#pl').innerHTML=PROJECTS.map(p=>`<article class="case rv"><a class="mac" href="${p.url}" target="_blank" rel="noopener" aria-label="Открыть: ${p.name}"><div class="lid"><div class="bar2"><i></i><i></i><i></i></div><div class="scr">${p.shot?`<img src="${p.shot}" alt="${p.name}" loading="lazy">`:p.icon}<span class="tx">${p.name}</span><span class="go">${p.go||'Открыть сайт'}${arr}</span></div></div></a>
+<div><span class="tag">Демонстрационный проект</span><h3>${p.title}</h3><p>${p.text}</p></div></article>`).join('');
 const FAQ=[['Какие сайты можно заказать?','Лендинги, сайты-визитки и сайты для малого и среднего бизнеса. Подробности обсудим в переписке.'],
 ['Сколько времени занимает создание сайта?','Зависит от задачи и объёма. Срок называю после обсуждения, до начала работы.'],
 ['Можно ли изменить дизайн или содержание в процессе?','Да. Правки обсуждаем на этапах дизайна и разработки. Чем раньше, тем проще.'],
