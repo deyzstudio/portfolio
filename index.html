@@ -91,7 +91,6 @@ nav .w{display:flex;align-items:center;justify-content:space-between;height:68px
 .shot .scr img{width:100%;height:100%;object-fit:cover}
 .shot .scr svg{width:34%;color:var(--ink)}
 .scr .tx{position:absolute;left:7%;bottom:10%;font-family:var(--serif);font-size:clamp(28px,5vw,60px);line-height:.95}
-.st::after{content:"";position:absolute;left:21px;top:22px;width:2px;height:var(--p,0px);background:var(--ac)}
 .btn{position:relative;overflow:hidden}.btn::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.35) 50%,transparent 70%);transform:translateX(-120%);transition:transform .7s}.btn:hover::after{transform:translateX(120%)}
 .btn:active,.tg:active{transform:scale(.95)}
 .cta .btn:not(.p):hover{background:var(--ac);color:var(--acink);border-color:var(--ac);box-shadow:0 10px 30px -8px var(--ac)}
@@ -207,15 +206,25 @@ section:not(.ct) h2::before{content:"";display:block;width:44px;height:4px;borde
 @media(max-width:820px){.sv{grid-template-columns:1fr}}
 /* process */
 .bgs{background:var(--bg2);transition:background .5s}
-.st{position:relative;max-width:820px;margin-left:auto}
-.st::before{content:"";position:absolute;left:21px;top:22px;height:calc(var(--e,0px) - 22px);width:2px;background:var(--line)}
-.st li{list-style:none;position:relative;padding:0 0 44px 76px}
+.st{--nh:clamp(40px,5.2vw,60px);--nw:calc(var(--nh)*1.185);--y0:0px;--e:0px;--p:0;position:relative;max-width:820px;margin:0 0 0 auto;padding:0}
+.st::before,.st::after{content:"";position:absolute;left:calc(var(--nw)/2 - 1px);top:var(--y0);height:var(--e);width:2px;border-radius:2px}
+.st::before{background:var(--line)}
+.st::after{background:var(--ac);transform:scaleY(var(--p));transform-origin:top;will-change:transform}
+.st li{list-style:none;position:relative;padding:0 0 clamp(40px,6vw,64px) calc(var(--nw) + clamp(20px,3vw,32px))}
 .st li:last-child{padding-bottom:0}
-.st .n{z-index:2;position:absolute;left:0;top:0;width:44px;height:44px;border-radius:50%;background:var(--bg);border:1px solid var(--line);display:grid;place-items:center;font-family:var(--serif);font-size:22px;font-weight:600;transition:background .3s,color .3s,border-color .3s}
-.st li.lit .n{background:var(--ac);color:var(--acink);border-color:var(--ac)}
-.st h3{font-size:clamp(30px,4vw,44px);margin:4px 0 6px}
+.st .n{position:absolute;left:0;top:0;width:var(--nw);height:var(--nh);z-index:2}
+.st .n svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.st .g{fill:var(--bg2);stroke:var(--bg2);stroke-width:46;stroke-linejoin:round}
+.st .b{fill:var(--line)}
+@supports(color:color-mix(in srgb,red,blue)){.st .b{fill:color-mix(in srgb,var(--ink) 15%,var(--bg2))}}
+.st .f{fill:var(--ac)}
+.st .fl{clip-path:inset(0 0 calc(100% - var(--k,0)*100%) 0)}
+.st .tx{transition:opacity .5s,transform .5s cubic-bezier(.2,.8,.2,1)}
+.st.js .tx{opacity:.34;transform:translateY(8px)}
+.st.js li.lit .tx{opacity:1;transform:none}
+.st h3{font-size:clamp(30px,4vw,44px);margin:calc((var(--nh) - .98em)/2) 0 6px}
 .st p{margin:0;color:var(--mute)}
-.st ol,.st{padding-left:0}
+@media(prefers-reduced-motion:reduce){.st .tx{transition:none;transform:none!important}}
 .pr{display:grid;grid-template-columns:1fr 1.5fr;gap:48px}
 @media(max-width:820px){.pr{grid-template-columns:1fr;gap:36px}}
 /* why */
@@ -340,12 +349,13 @@ footer .w{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 
 <section id="process" class="bgs"><div class="w pr">
 <div class="rv"><h2>Как проходит работа</h2></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><path id="d1" d="M265.8 7.5L192.2 7.8 75.5 73 53.8 153.2 167.5 89.2 168.8 90 122.8 260.2 123 262 193 262.2 198.2 261.5Z"/><path id="d2" d="M297.1 34.2L291.4 28 282.1 20.8 273.1 15.8 262.6 11.5 252.4 8.5 236.4 5.8 206.9 4.5 187.9 5.8 173.6 7.8 144.4 14.5 129.1 19.5 109.9 27.5 81.9 42.5 79.1 50 59.1 127.5 84.9 108.5 110.4 93.5 138.6 81.2 165.4 74.2 180.6 72.5 193.6 72.5 204.1 74.5 208.4 76.2 214.4 80.2 217.9 84.5 220.1 89.8 220.1 99.8 214.1 112.2 204.1 124.8 190.1 138.5 168.9 156.2 120.1 191.2 12.6 260.5 11.1 262 10.6 265 270.4 265.2 280.9 228.8 287.4 202 194.6 201.8 194.4 200.8 223.1 184 255.9 160.8 277.6 140.8 293.9 120.2 303.9 100.8 307.9 86.8 309.1 77 308.9 62.2 306.9 52.8 302.9 43Z"/><path id="d3" d="M69.9 4.6L53.9 63.1 54.1 65.6 155.1 65.4 155.9 66.1 55.6 147.4 84.4 142.4 116.9 139.4 145.9 139.4 163.6 141.4 178.6 145.9 183.9 148.9 188.4 153.1 192.6 161.9 192.6 171.9 190.6 178.1 186.1 185.1 177.4 192.4 168.6 196.6 147.9 201.6 137.4 202.6 118.4 202.6 92.9 199.4 70.1 192.6 57.1 186.6 41.6 176.4 30.6 166.4 11.4 236.1 21.6 242.4 34.1 248.1 62.1 257.4 87.4 262.4 119.1 265.1 152.9 264.1 182.1 259.4 207.6 251.1 220.9 244.6 229.6 239.1 239.4 231.4 249.4 220.9 256.9 209.9 262.1 199.1 266.4 185.4 268.4 173.1 268.6 155.9 267.4 146.6 263.4 134.9 257.4 124.9 249.9 116.6 241.1 109.9 230.6 104.4 220.6 100.6 207.6 97.6 196.1 96.6 195.6 95.9 306.6 7.6 308.4 4.9Z"/><path id="d4" d="M272.6 7.8L194.6 7.8 28.4 196.5 12.6 215.5 189.6 215.8 190.1 217.2 178.4 260 178.6 262.2 241.4 262 253.9 216.5 254.9 215.8 291.6 215.8 296.1 200.8 307.1 158 270.6 157.8 269.9 157 280.4 117 217.1 116.8 205.6 157.8 143.1 157.8 142.6 156.8Z"/><path id="d5" d="M83 4.6L42.2 156.4 73.5 148.6 100.2 144.4 121.2 142.4 155.2 142.6 177.2 146.4 185 149.4 189.8 152.4 193.8 156.1 197 162.4 197 171.9 193.8 178.9 188 185.4 174.8 193.6 164.2 197.6 152.8 200.6 140.5 202.6 126.2 203.6 98.5 202.4 81.2 199.4 71.2 196.6 56.2 190.6 41.2 181.4 33.5 174.4 15.2 241.1 28.5 248.4 37.5 252.1 61.5 259.4 92.8 264.4 123.2 265.4 151.2 263.4 179.2 258.4 204 250.4 226 239.4 238.2 230.9 253.5 215.9 262.5 202.6 268.5 189.6 272.8 173.6 274 151.6 272.8 140.4 267.5 125.1 259.8 113.9 249 104.9 234 97.6 218.2 93.6 200.5 91.6 166.5 92.6 145.8 95.6 124.2 101.1 123.8 99.4 132.8 66.1 288.2 65.4 304.5 5.1Z"/></defs></svg>
 <ol class="st">
-<li class="rv"><span class="n">1</span><h3>Обсуждаем задачу</h3><p>Говорим о бизнесе, идее и о том, что должен делать сайт.</p></li>
-<li class="rv"><span class="n">2</span><h3>Концепция и структура</h3><p>Определяем разделы, тексты и общее настроение.</p></li>
-<li class="rv"><span class="n">3</span><h3>Дизайн</h3><p>Рисую внешний вид: цвета, шрифты, композицию.</p></li>
-<li class="rv"><span class="n">4</span><h3>Разработка</h3><p>Превращаю дизайн в работающий сайт.</p></li>
-<li class="rv"><span class="n">5</span><h3>Проверка и запуск</h3><p>Тестирую, дорабатываю и готовлю сайт к публикации.</p></li>
+<li><span class="n" role="img" aria-label="Шаг 1"><svg viewBox="0 0 320 270" aria-hidden="true"><use href="#d1" class="g"/><use href="#d1" class="b"/></svg><svg class="fl" viewBox="0 0 320 270" aria-hidden="true"><use href="#d1" class="f"/></svg></span><div class="tx"><h3>Обсуждаем задачу</h3><p>Говорим о бизнесе, идее и о том, что должен делать сайт.</p></div></li>
+<li><span class="n" role="img" aria-label="Шаг 2"><svg viewBox="0 0 320 270" aria-hidden="true"><use href="#d2" class="g"/><use href="#d2" class="b"/></svg><svg class="fl" viewBox="0 0 320 270" aria-hidden="true"><use href="#d2" class="f"/></svg></span><div class="tx"><h3>Концепция и структура</h3><p>Определяем разделы, тексты и общее настроение.</p></div></li>
+<li><span class="n" role="img" aria-label="Шаг 3"><svg viewBox="0 0 320 270" aria-hidden="true"><use href="#d3" class="g"/><use href="#d3" class="b"/></svg><svg class="fl" viewBox="0 0 320 270" aria-hidden="true"><use href="#d3" class="f"/></svg></span><div class="tx"><h3>Дизайн</h3><p>Рисую внешний вид: цвета, шрифты, композицию.</p></div></li>
+<li><span class="n" role="img" aria-label="Шаг 4"><svg viewBox="0 0 320 270" aria-hidden="true"><use href="#d4" class="g"/><use href="#d4" class="b"/></svg><svg class="fl" viewBox="0 0 320 270" aria-hidden="true"><use href="#d4" class="f"/></svg></span><div class="tx"><h3>Разработка</h3><p>Превращаю дизайн в работающий сайт.</p></div></li>
+<li><span class="n" role="img" aria-label="Шаг 5"><svg viewBox="0 0 320 270" aria-hidden="true"><use href="#d5" class="g"/><use href="#d5" class="b"/></svg><svg class="fl" viewBox="0 0 320 270" aria-hidden="true"><use href="#d5" class="f"/></svg></span><div class="tx"><h3>Проверка и запуск</h3><p>Тестирую, дорабатываю и готовлю сайт к публикации.</p></div></li>
 </ol></div></section>
 
 <section><div class="w">
@@ -401,9 +411,17 @@ $('#tg').onclick=()=>{const r=document.documentElement,d=r.dataset.theme==='dark
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
 document.querySelectorAll('.rv').forEach(el=>io.observe(el));
 /* ---------- process: light up on scroll ---------- */
-const lis=[...document.querySelectorAll('.st li')],stl=$('.st');let tk=0;
-function sp(){tk=0;const raw=innerHeight*.62-stl.getBoundingClientRect().top,top=stl.getBoundingClientRect().top,ns=lis.map(li=>li.firstElementChild.getBoundingClientRect().top+22-top),e=ns[ns.length-1];stl.style.setProperty('--e',e+'px');stl.style.setProperty('--p',Math.min(Math.max(raw-22,0),e-22)+'px');lis.forEach((li,i)=>li.classList.toggle('lit',raw>=ns[i]))}
-addEventListener('scroll',()=>{if(!tk)tk=requestAnimationFrame(sp)},{passive:true});sp();addEventListener('resize',()=>requestAnimationFrame(sp));
+const stl=$('.st'),lis=[...stl.children],RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let Y=[],y0=0,L=0,hd=0,vh=innerHeight,vw=innerWidth,cur=0,tgt=0,raf=0,sq=0;
+function meas(){const n=lis[0].firstElementChild;hd=n.offsetHeight/2;Y=lis.map(li=>li.offsetTop+li.firstElementChild.offsetTop+hd);y0=Y[0];L=Y[Y.length-1]-y0;stl.style.setProperty('--y0',y0+'px');stl.style.setProperty('--e',L+'px');calc()}
+function calc(){tgt=vh*.6-stl.getBoundingClientRect().top;if(RM){cur=tgt;paint()}else if(!raf)raf=requestAnimationFrame(tick)}
+function tick(){raf=0;cur+=(tgt-cur)*.16;if(Math.abs(tgt-cur)<.4)cur=tgt;paint();if(cur!==tgt)raf=requestAnimationFrame(tick)}
+function paint(){const p=L?Math.min(Math.max((cur-y0)/L,0),1):0;stl.style.setProperty('--p',p.toFixed(4));lis.forEach((li,i)=>{const k=Math.min(Math.max((cur-(Y[i]-hd))/(hd*2),0),1);li.style.setProperty('--k',k.toFixed(3));li.classList.toggle('lit',cur>=Y[i]-hd)})}
+addEventListener('scroll',()=>{if(!sq)sq=requestAnimationFrame(()=>{sq=0;calc()})},{passive:true});
+addEventListener('resize',()=>{if(innerWidth!==vw||Math.abs(innerHeight-vh)>140){vw=innerWidth;vh=innerHeight}meas()});
+if(window.ResizeObserver)new ResizeObserver(meas).observe(stl);
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(meas);
+stl.classList.add('js');meas();cur=tgt;paint();
 /* ---------- back button ---------- */
 const bb=$('#back');let from=null,away=false;
 document.querySelectorAll('.sv a').forEach(a=>a.addEventListener('click',()=>{from=scrollY;away=false;bb.classList.add('on')}));
